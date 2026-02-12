@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Barira</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body,html{height:100%;overflow:hidden;font-family:'Quicksand',sans-serif;background:black;color:white}
+
+.bg{
+position:fixed;
+width:120%;
+height:120%;
+background:url('bg.jpg') center/cover no-repeat;
+filter:blur(14px);
+animation:zoomMove 20s infinite alternate ease-in-out;
+z-index:-1;
+}
+
+@keyframes zoomMove{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+
+.centerBox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+
+.glassBox{
+background:rgba(255,182,193,0.18);
+padding:40px;border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 30px rgba(255,105,180,0.4);
+}
+
+button{padding:12px 28px;font-size:17px;border:none;border-radius:25px;cursor:pointer;transition:0.3s ease}
+.mainBtn{background:#ff4e8a;color:white}
+.yesBtn{background:#ff4e8a;color:white;margin:10px}
+.noBtn{background:#666;color:white;margin:10px;position:absolute}
+
+.fadeContent{display:none;position:absolute;width:100%;height:100%;overflow:hidden;text-align:center;padding:40px}
+
+.slide{
+position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);
+font-size:34px;text-align:center;
+opacity:0;
+animation:fadeIn 0.8s forwards;
+}
+
+.imageSlide img{max-width:85%;border-radius:20px}
+
+@keyframes fadeIn{from{opacity:0;transform:translate(-50%,-45%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+
+.fadeOut{animation:fadeOut 0.6s forwards}
+
+.letterBox{
+max-width:750px;padding:40px;
+background:rgba(255,182,193,0.18);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 0 30px rgba(255,105,180,0.4);
+font-size:18px;line-height:1.8
+}
+
+.finalText{font-size:36px}
+.signature{margin-top:10px;font-size:18px}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="centerBox" id="startScreen">
+<button class="mainBtn" id="startBtn">FOR MY BARIRA 💖🌹</button>
+</div>
+
+<div class="centerBox" id="questionScreen" style="display:none;">
+<div class="glassBox">
+<h2>Hey Barira, do you love Devansh? 💗🌸</h2><br>
+<button class="yesBtn" id="yesBtn">YES</button>
+<button class="noBtn" id="noBtn">NO</button>
+</div>
+</div>
+
+<div class="fadeContent" id="loveScreen"></div>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+
+const startBtn=document.getElementById("startBtn");
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const loveScreen=document.getElementById("loveScreen");
+const questionScreen=document.getElementById("questionScreen");
+const startScreen=document.getElementById("startScreen");
+
+let originalLeft=0;
+let toggle=false;
+
+startBtn.onclick=function(){
+startScreen.style.display="none";
+questionScreen.style.display="block";
+originalLeft=noBtn.offsetLeft;
+}
+
+noBtn.onclick=function(){
+if(!toggle){noBtn.style.left=(originalLeft+120)+"px";toggle=true}
+else{noBtn.style.left=originalLeft+"px";toggle=false}
+}
+
+noBtn.onmouseover=function(){
+if(!toggle){noBtn.style.left=(originalLeft+120)+"px";toggle=true}
+}
+
+yesBtn.onclick=function(){
+questionScreen.style.display="none";
+loveScreen.style.display="block";
+current=0;showSlide();
+}
+
+const slides=[
+"I KNEWWW ITTT 💖🌹",
+"I LOVEEEE YOUUU MOREEEE MYY BARIRA 💞🌸",
+"MYYY SUNSHINEE 💗🌷",
+"MYY LOVEEEE 💘🌺",
+"MYY GURLLLLLLL 💖🌹",
+"MYYY ANGELLL 💞🌸",
+"I LOVEEEEEEEEEEEEEEEEEEEEEEEE YOUUUUUUUUUUU 💗🌷",
+"HAPPY VALENTINES DAYY 💘🌺",
+"IMAGE1","IMAGE2","IMAGE3",
+"LETTER","FINAL"
+];
+
+let current=0;
+
+function showSlide(){
+if(current>=slides.length) return;
+
+loveScreen.innerHTML="";
+let slide=slides[current];
+
+if(slide.startsWith("IMAGE")){
+let index=slide.replace("IMAGE","");
+loveScreen.innerHTML=`<div class='slide imageSlide'><img src='slide${index}.jpg'></div>`;
+}
+else if(slide==="LETTER"){
+loveScreen.innerHTML=`
+<div class='slide'>
+<div class='letterBox'>
+HIEEE MY LOVEEE.<br><br>
+HAPPY VALENTINES DAYY MYY GURLL. MEREE CUTIEE PIEE HOO. MRSSS 5 FTT SOMETIMESS THINGS WILL GET HARDD SHAYAD MAIN KABHI ZYADA GUSSA DILA DU MAIN PURI KOSHISH KARUNGA KI TUMHE KABHI HURT NA KARU WRNA MUJHE BELT SE PEETO THODA SA GUSSA HO JAATI HO KABHI KABHI PAR MERI CHOTI SI ANGRY BIRD WAISE HI PERFECT HAI JAISE HAI :33 JAISE HO MERE HO I LOVEE YOU SO MUCHH MYY DARLINGG I WANNA KISS YOUU I WANT YOU I LOVE YOUU I LOVE THOSE BEAUTIFUL EYES WOO AAWAZZZZ 💖🌹<br><br>
+<button class='mainBtn' id='finalBtn'>CLICK ME 💗🌷</button><br><br>
+You Devansh
+</div>
+</div>`;
+document.getElementById("finalBtn").onclick=function(){current++;showSlide()}
+return;
+}
+else if(slide==="FINAL"){
+loveScreen.innerHTML=`<div class='slide'><div class='finalText'>I LOVE YOU SO MUCH MY BARIRA 💘🌺</div><div class='signature'>From Devansh</div></div>`;
+return;
+}
+else{
+loveScreen.innerHTML=`<div class='slide'>${slide}</div>`;
+}
+
+current++;
+loveScreen.onclick=function(){
+const active=document.querySelector('.slide');
+if(active){active.classList.add('fadeOut');setTimeout(showSlide,600)}
+};
+}
+
+});
+</script>
+
+</body>
+</html>
